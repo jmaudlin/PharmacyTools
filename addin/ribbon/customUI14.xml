@@ -1,0 +1,40 @@
+<customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui">
+  <ribbon>
+    <tabs>
+      <tab id="tabPharmacyTools" label="Pharmacy Tools">
+        <group id="grpNADAC" label="NADAC">
+          <button id="btnNADACLookup"
+                  label="NADAC Lookup"
+                  image="rIdImg1"
+                  size="large"
+                  onAction="RunNADACLookup"
+                  screentip="NADAC Lookup"
+                  supertip="Query the CMS Medicaid NADAC API and populate NADAC and NADAC Effective Date for each row." />
+          <button id="btnNADACCalcs"
+                  label="Cost Calculations"
+                  image="rIdImg2"
+                  size="large"
+                  onAction="RunNADACCalcs"
+                  screentip="Cost Calculations"
+                  supertip="Add NADAC Based Cost, NADAC Calculated Margin, and Actual Cost columns. Run after NADAC Lookup." />
+        </group>
+        <group id="grpTools" label="Tools">
+          <button id="btnManageDatasets"
+                  label="Manage Datasets"
+                  imageMso="TableInsert"
+                  size="normal"
+                  onAction="RunManageDatasets"
+                  screentip="Manage NADAC Datasets"
+                  supertip="View, add, and edit annual NADAC dataset entries. Built-in years (2013-2025) can be overridden. Custom years can be added or deleted." />
+          <button id="btnAbout"
+                  label="About"
+                  imageMso="Help"
+                  size="normal"
+                  onAction="RunAbout"
+                  screentip="About Pharmacy Tools"
+                  supertip="Version information, tool list, and support contact." />
+        </group>
+      </tab>
+    </tabs>
+  </ribbon>
+</customUI>

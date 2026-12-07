@@ -26,6 +26,28 @@ Excel add-in for pharmacy billing analysis. Queries the CMS Medicaid NADAC (Nati
    - Register the add-in so it loads automatically on Excel start
 4. Open Excel. A **Pharmacy Tools** tab will appear in the ribbon.
 
+## Repository Layout
+
+- `dashboard/MahaskaDrug_Interactive_v5.html` — dashboard entry point
+- `dashboard/app.js` — dashboard application logic
+- `dashboard/styles.css` — dashboard styles
+- `dashboard/vendor/` — third-party browser libraries
+- `addin/Install-NADACAddin.ps1` — XLAM builder and installer
+- `addin/vba/NADACAddin.bas` — Excel VBA module source
+- `addin/ribbon/customUI14.xml` — Excel ribbon definition
+
+## MSI Build
+
+Build the per-user MSI with .NET; the WiX SDK is restored automatically:
+
+```powershell
+dotnet build PharmacyTools.wixproj -c Release
+```
+
+The package is written to `bin/Release/PharmacyTools.msi`. It installs the validated Excel add-in under the current user's local application data, registers it for Excel 16.0, installs the dashboard assets, and adds a Start Menu shortcut.
+
+The current distributable MSI is also checked in at [`release/PharmacyTools-2.3.6.0.msi`](release/PharmacyTools-2.3.6.0.msi).
+
 ## Usage
 
 1. Open your pharmacy claim spreadsheet.

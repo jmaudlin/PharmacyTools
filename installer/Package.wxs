@@ -1,0 +1,74 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package
+	  Name="Pharmacy Tools"
+	  Manufacturer="Omega Integrated Management"
+	  Version="2.3.6.0"
+	  UpgradeCode="7D5B0A0E-9AA8-4BB5-9CC0-69E4D8090A0F"
+	  Scope="perUser">
+	<SummaryInformation Description="Pharmacy Tools Excel add-in and reconciliation dashboard" />
+	<MajorUpgrade DowngradeErrorMessage="A newer version of Pharmacy Tools is already installed." />
+	<MediaTemplate EmbedCab="yes" />
+
+	<StandardDirectory Id="LocalAppDataFolder">
+	  <Directory Id="INSTALLFOLDER" Name="PharmacyTools">
+		<Directory Id="DashboardFolder" Name="dashboard">
+		  <Directory Id="DashboardVendorFolder" Name="vendor" />
+		</Directory>
+	  </Directory>
+	</StandardDirectory>
+
+	<StandardDirectory Id="ProgramMenuFolder">
+	  <Directory Id="ApplicationProgramsFolder" Name="Pharmacy Tools" />
+	</StandardDirectory>
+
+	<Feature Id="MainFeature" Title="Pharmacy Tools" Level="1">
+	  <ComponentRef Id="AddinComponent" />
+	  <ComponentRef Id="DashboardPageComponent" />
+	  <ComponentRef Id="DashboardStylesComponent" />
+	  <ComponentRef Id="DashboardAppComponent" />
+	  <ComponentRef Id="DashboardXlsxComponent" />
+	  <ComponentRef Id="DashboardChartComponent" />
+	  <ComponentRef Id="StartMenuCleanupComponent" />
+	</Feature>
+
+	<Component Id="AddinComponent" Directory="INSTALLFOLDER" Guid="B0A0CB57-9B9B-4A77-9C3C-2BF9948616B3">
+	  <File Id="NADACLookupXlam" Source="installer\NADACLookup.xlam" KeyPath="no" />
+	  <RegistryKey Root="HKCU" Key="Software\Microsoft\Office\16.0\Excel\Add-in Manager">
+		<RegistryValue Name="[INSTALLFOLDER]NADACLookup.xlam" Value="" Type="string" KeyPath="yes" />
+	  </RegistryKey>
+	  <RegistryKey Root="HKCU" Key="Software\Microsoft\Office\16.0\Excel\Options">
+		<RegistryValue Name="OPEN4" Value="/R &quot;[INSTALLFOLDER]NADACLookup.xlam&quot;" Type="string" />
+	  </RegistryKey>
+	  <RemoveFolder Id="RemoveInstallFolder" On="uninstall" />
+	</Component>
+
+	<Component Id="DashboardPageComponent" Directory="DashboardFolder" Guid="B8BC9365-4DAE-44E5-AD3D-E7D1DC8B06B8">
+	  <File Id="DashboardPage" Source="dashboard\MahaskaDrug_Interactive_v5.html" KeyPath="no" />
+		<RegistryValue Root="HKCU" Key="Software\Omega Integrated Management\PharmacyTools" Name="DashboardPage" Type="integer" KeyPath="yes" Value="1" />
+		<Shortcut Id="DashboardShortcut" Directory="ApplicationProgramsFolder" Name="Pharmacy Tools Dashboard" Description="Open the Pharmacy Tools reconciliation dashboard" Target="[#DashboardPage]" WorkingDirectory="DashboardFolder" />
+	  <RemoveFolder Id="RemoveDashboardFolder" On="uninstall" />
+	</Component>
+	<Component Id="DashboardStylesComponent" Directory="DashboardFolder" Guid="6F1C47B7-4DBB-4314-909D-1C4E7B3D520D">
+	  <File Id="DashboardStyles" Source="dashboard\styles.css" KeyPath="no" />
+	  <RegistryValue Root="HKCU" Key="Software\Omega Integrated Management\PharmacyTools" Name="DashboardStyles" Type="integer" KeyPath="yes" Value="1" />
+	</Component>
+	<Component Id="DashboardAppComponent" Directory="DashboardFolder" Guid="A23D01DA-CA4D-4D38-9E31-F930E78252D2">
+	  <File Id="DashboardApp" Source="dashboard\app.js" KeyPath="no" />
+	  <RegistryValue Root="HKCU" Key="Software\Omega Integrated Management\PharmacyTools" Name="DashboardApp" Type="integer" KeyPath="yes" Value="1" />
+	</Component>
+	<Component Id="DashboardXlsxComponent" Directory="DashboardVendorFolder" Guid="D9D2B7E3-6A2C-4FE0-9A2D-C5688B8DAB65">
+	  <File Id="DashboardXlsx" Source="dashboard\vendor\xlsx.full.min.js" KeyPath="no" />
+	  <RegistryValue Root="HKCU" Key="Software\Omega Integrated Management\PharmacyTools" Name="DashboardXlsx" Type="integer" KeyPath="yes" Value="1" />
+	  <RemoveFolder Id="RemoveDashboardVendorFolder" On="uninstall" />
+	</Component>
+	<Component Id="DashboardChartComponent" Directory="DashboardVendorFolder" Guid="D3986A19-2FA5-41DB-98E4-CF2BE5E1AB2D">
+	  <File Id="DashboardChart" Source="dashboard\vendor\chart.min.js" KeyPath="no" />
+	  <RegistryValue Root="HKCU" Key="Software\Omega Integrated Management\PharmacyTools" Name="DashboardChart" Type="integer" KeyPath="yes" Value="1" />
+	</Component>
+
+	<Component Id="StartMenuCleanupComponent" Directory="ApplicationProgramsFolder" Guid="F27B18A2-6AB0-4D0A-9D34-8D4FD30AD2DC">
+	  <RemoveFolder Id="RemoveApplicationProgramsFolder" On="uninstall" />
+	  <RegistryValue Root="HKCU" Key="Software\Omega Integrated Management\PharmacyTools" Name="StartMenu" Type="integer" KeyPath="yes" Value="1" />
+	</Component>
+  </Package>
+</Wix>

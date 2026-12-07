@@ -1,0 +1,6 @@
+<Project Sdk="WixToolset.Sdk/5.0.2">
+  <PropertyGroup>
+	<OutputName>PharmacyTools</OutputName>
+	<DefineConstants>WixUILicenseRtf=</DefineConstants>
+  </PropertyGroup>
+</Project>
