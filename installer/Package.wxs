@@ -2,7 +2,7 @@
   <Package
 	  Name="Pharmacy Tools"
 	  Manufacturer="Omega Integrated Management"
-	  Version="2.3.6.0"
+	  Version="3.0.0.0"
 	  UpgradeCode="7D5B0A0E-9AA8-4BB5-9CC0-69E4D8090A0F"
 	  Scope="perUser">
 	<SummaryInformation Description="Pharmacy Tools Excel add-in and reconciliation dashboard" />

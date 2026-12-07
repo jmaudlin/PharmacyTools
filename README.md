@@ -46,7 +46,7 @@ dotnet build PharmacyTools.wixproj -c Release
 
 The package is written to `bin/Release/PharmacyTools.msi`. It installs the validated Excel add-in under the current user's local application data, registers it for Excel 16.0, installs the dashboard assets, and adds a Start Menu shortcut.
 
-The current distributable MSI is also checked in at [`release/PharmacyTools-2.3.6.0.msi`](release/PharmacyTools-2.3.6.0.msi).
+The current distributable MSI is also checked in at [`release/PharmacyTools-3.0.0.0.msi`](release/PharmacyTools-3.0.0.0.msi).
 
 ## Usage
 
